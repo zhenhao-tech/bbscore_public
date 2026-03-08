@@ -1,7 +1,26 @@
 import importlib
 import traceback
+from .deepseek import DeepSeekWrapper
 
 MODEL_REGISTRY = {}
+
+MODEL_REGISTRY.update({
+    'deepseek-8b': {
+        'class': DeepSeekWrapper, 
+        'args': {'model_size': '8b'},
+        'model_id_mapping': {'8b': 'deepseek-ai/DeepSeek-R1-Distill-Llama-8B'}
+    },
+    'deepseek-14b': {
+        'class': DeepSeekWrapper, 
+        'args': {'model_size': '14b'},
+        'model_id_mapping': {'14b': 'deepseek-ai/DeepSeek-R1-Distill-Qwen-14B'}
+    },
+    'deepseek-32b': {
+        'class': DeepSeekWrapper, 
+        'args': {'model_size': '32b'},
+        'model_id_mapping': {'32b': 'deepseek-ai/DeepSeek-R1-Distill-Qwen-32B'}
+    },
+})
 
 MODEL_MODULES = [
     "alexnet",
